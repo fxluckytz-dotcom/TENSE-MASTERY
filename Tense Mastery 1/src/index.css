@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Premium Black & Red Theme */
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+
+    --card: 0 0% 5%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 0 0% 5%;
+    --popover-foreground: 0 0% 100%;
+
+    /* Red Glow Primary */
+    --primary: 0 100% 50%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 0 100% 60%;
+
+    /* Glass Effect */
+    --glass: 0 0% 100%;
+    --glass-border: 0 0% 20%;
+    
+    /* Neumorphic */
+    --neo-light: 0 0% 8%;
+    --neo-dark: 0 0% 2%;
+
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 0 100% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 15%;
+    --input: 0 0% 10%;
+    --ring: 0 100% 50%;
+
+    --radius: 1rem;
+
+    /* Shadows for glassmorphism and neumorphism */
+    --shadow-glow: 0 0 30px hsla(0, 100%, 50%, 0.5);
+    --shadow-neo-out: 8px 8px 16px hsl(0 0% 2%), -8px -8px 16px hsl(0 0% 8%);
+    --shadow-neo-in: inset 4px 4px 8px hsl(0 0% 2%), inset -4px -4px 8px hsl(0 0% 8%);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-['Poppins',sans-serif];
+  }
+}
+
+@layer utilities {
+  /* Glassmorphism */
+  .glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .glass-strong {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  /* Neumorphism */
+  .neo {
+    background: hsl(var(--background));
+    box-shadow: var(--shadow-neo-out);
+  }
+
+  .neo-inset {
+    background: hsl(var(--background));
+    box-shadow: var(--shadow-neo-in);
+  }
+
+  /* Red Glow Effect */
+  .glow-red {
+    filter: drop-shadow(0 0 20px hsla(0, 100%, 50%, 0.6));
+  }
+
+  .glow-red-strong {
+    filter: drop-shadow(0 0 40px hsla(0, 100%, 50%, 0.8));
+  }
+
+  /* Text Glow */
+  .text-glow {
+    text-shadow: 0 0 20px hsla(0, 100%, 50%, 0.8);
+  }
+
+  /* Floating Animation */
+  .float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+  /* Pulse Glow */
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      filter: drop-shadow(0 0 15px hsla(0, 100%, 50%, 0.4));
+    }
+    50% {
+      filter: drop-shadow(0 0 30px hsla(0, 100%, 50%, 0.8));
+    }
+  }
+
+  /* Smooth transitions */
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
